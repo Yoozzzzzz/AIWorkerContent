@@ -265,3 +265,29 @@ test('lightweight: fixed-field JSON renders to RD daily report with source index
   assert.match(result.report, /\[3\] 01a220a8#159/);
   assert.equal((result.report.match(/\[2\] marvis:conv_abc#462/g) || []).length, 1, 'duplicate source should be indexed once');
 });
+
+test('period words are injected into system prompt while JSON field names stay fixed', async () => {
+  const cases = [
+    { type: 'daily', label: '日报', word: '今日' },
+    { type: 'weekly', label: '周报', word: '本周' },
+    { type: 'monthly', label: '月报', word: '本月' },
+    { type: 'yearly', label: '年度总结', word: '本年' },
+  ];
+  for (const { type, label, word } of cases) {
+    let system;
+    await generateReport(makeStore(), reportPeriod(type, '2026-11-27'), {
+      env: testEnv,
+      fetchImpl: async (url, options) => {
+        system = JSON.parse(options.body).messages[0].content;
+        return { ok: true, status: 200, text: async () => JSON.stringify({ choices: [{ message: { content: '# 报告' } }] }) };
+      },
+    });
+    assert.match(system, new RegExp(`研发${label}`), `${type}: title label`);
+    assert.match(system, new RegExp(`像团队内部${label}`), `${type}: tone label`);
+    assert.match(system, new RegExp(`说清${word}主线`), `${type}: summary period word`);
+    assert.match(system, new RegExp(`「今日完成」只放${word}内`), `${type}: completed period word`);
+    for (const field of ['摘要', '今日完成', '进行中', '问题与解决', '待办', '风险与需协调']) {
+      assert.ok(system.includes(`"${field}"`), `${type}: keeps fixed field ${field}`);
+    }
+  }
+});
