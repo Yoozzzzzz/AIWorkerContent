@@ -1,0 +1,9 @@
+# Local credentials and generated conversation data
+.env
+.env.*
+!.env.example
+/data/
+/reports/
+/.cache/
+/node_modules/
+*.log

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="在本机回看 Codex、Claude Code、VS Code Copilot 与 Marvis 对话，按日期与项目整理每天的工作。">
+  <title>工作留痕 · 本机 AI 对话记录</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到工作记录</a>
+  <aside class="sidebar" aria-label="记录导航">
+    <a class="brand" href="/" aria-label="工作留痕首页"><span class="brand-mark" aria-hidden="true">记</span><span>工作留痕<small>AI JOURNAL</small></span></a>
+    <p class="nav-label">我的工作记录</p>
+    <nav class="main-nav" aria-label="日期范围">
+      <button id="nav-today" class="nav-button active"><span aria-hidden="true">◷</span> 每日回顾</button>
+      <button id="nav-all" class="nav-button"><span aria-hidden="true">▤</span> 全部对话 <span id="library-count" class="nav-count">—</span></button>
+    </nav>
+    <div class="project-heading"><p class="nav-label">按项目查看</p><span id="project-count">—</span></div>
+    <nav id="projects" class="project-list" aria-label="项目筛选"><p class="muted">正在读取项目…</p></nav>
+    <div class="sidebar-bottom"><span class="local-symbol" aria-hidden="true">⌂</span><div><strong>只在你的电脑上</strong><p>多源整理 · 本机只读</p></div></div>
+  </aside>
+  <main id="main">
+    <header class="topbar"><span>工作空间 <span class="slash">/</span> <strong id="breadcrumb">每日回顾</strong></span><span class="local-badge">本机 · 只读</span></header>
+    <section class="page-heading">
+      <div><p class="eyebrow">让每一次推进，都有记录</p><h1 id="page-title">今天，做了些什么？</h1><p class="subtitle">从指令到回复，回看工作的来龙去脉。</p></div>
+      <button id="refresh" class="button primary"><span aria-hidden="true">↻</span> 刷新记录</button>
+    </section>
+    <section class="report-card" aria-labelledby="report-title">
+      <div class="report-heading"><div><p class="eyebrow">AI 工作总结</p><h2 id="report-title">生成一份工作报告</h2><p class="report-subtitle">把选定周期的原文整理成日报、周报、月报或年度总结。</p></div><div class="report-controls"><label for="report-type">报告类型</label><select id="report-type"><option value="daily">日报</option><option value="weekly">周报</option><option value="monthly">月报</option><option value="yearly">年度总结</option></select><label for="report-date">截止日期</label><input id="report-date" type="date"><button id="generate-report" class="button primary">生成报告</button></div></div>
+      <p class="report-privacy">生成时，选定周期的指令、回复和工具记录会发送到 `.env` 中配置的 <code>AI_BASE_URL</code>；API key 只保留在本机服务端。</p>
+      <div id="report-error" class="error" role="alert" hidden></div>
+      <div id="report-status" class="report-status" role="status" aria-live="polite" hidden>正在整理本地记录并请求 AI…</div>
+      <div id="report-meta" class="report-meta" hidden></div>
+      <pre id="report-output" class="report-output" hidden></pre>
+    </section>
+    <section class="stats" aria-label="当前筛选统计">
+      <article><span>用户指令</span><strong id="stat-prompts">—</strong><small>你交给 AI 的任务</small></article>
+      <article><span>参与项目</span><strong id="stat-projects">—</strong><small>按对话工作目录归组</small></article>
+      <article><span>相关会话</span><strong id="stat-sessions">—</strong><small>保留每段工作的上下文</small></article>
+      <article><span>AI 回复</span><strong id="stat-replies">—</strong><small>包含过程说明与最终回复</small></article>
+    </section>
+    <section class="workspace" aria-label="对话浏览器">
+      <div class="filters">
+        <div class="date-controls"><label for="date">记录日期</label><input id="date" type="date"><button id="today" class="button subtle">今天</button><button id="all-dates" class="button subtle">全部日期</button></div>
+        <form id="search-form" role="search"><label class="sr-only" for="search">搜索指令或回复</label><span aria-hidden="true">⌕</span><input id="search" type="search" maxlength="1000" placeholder="搜索指令或回复…" autocomplete="off"><button class="sr-only" type="submit">搜索</button></form>
+      </div>
+      <div class="view-controls">
+        <div class="tabs" role="group" aria-label="线索筛选"><button data-focus="" class="selected" aria-pressed="true">全部对话</button><button data-focus="bugs" aria-pressed="false">问题线索</button><button data-focus="pending" aria-pressed="false">待办线索</button></div>
+        <div class="role-filter"><label for="provider">数据源</label><select id="provider"><option value="">全部数据源</option><option value="codex">Codex</option><option value="claude">Claude Code</option><option value="copilot">VS Code Copilot</option><option value="marvis">Marvis</option></select><label class="mobile-project" for="project-select">项目</label><select id="project-select" class="mobile-project"><option value="">全部项目</option></select><label for="role">内容</label><select id="role"><option value="conversation">指令与回复</option><option value="user">仅用户指令</option><option value="assistant">仅 AI 回复</option><option value="tool">工具执行记录</option><option value="context">注入上下文</option><option value="all">全部记录</option></select></div>
+      </div>
+      <p id="focus-note" class="focus-note" hidden>仅按关键词寻找原文线索，不代表 bug 已确认、修复或任务已完成。</p>
+      <div id="error" class="error" role="alert" hidden></div>
+      <div id="status" class="status" role="status" aria-live="polite">正在扫描本机 AI 对话记录，首次读取可能需要几秒…</div>
+      <div class="browser-layout">
+        <section class="session-panel" aria-label="会话列表"><div class="panel-heading"><h2>会话记录</h2><span id="session-count">—</span></div><div id="sessions"></div><button id="more-sessions" class="button load-more" hidden>加载更多会话</button></section>
+        <section id="conversation" class="conversation" aria-label="会话原文" aria-live="polite"><div class="empty"><span aria-hidden="true">▤</span><h2>把今天的工作串起来</h2><p>选择左侧会话，查看指令、回复和记录来源。</p></div></section>
+      </div>
+    </section>
+    <footer><p id="coverage">正在检查记录覆盖范围…</p><details id="diagnostics"><summary>数据来源与读取情况</summary><div id="provider-stats"></div><div id="sources"></div><ul id="warnings"></ul><p class="muted">只覆盖本机保存的对话记录，不代表全天所有工作或实际工时。工具记录展示片段，可打开源记录查看全文。</p></details></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "ai-worker-content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "本机 AI 对话（Codex / Claude Code / VS Code Copilot）浏览器与工作记录",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "start": "node --experimental-sqlite --env-file-if-exists=.env server.mjs",
+    "dev": "node --experimental-sqlite --env-file-if-exists=.env --watch server.mjs",
+    "test": "node --experimental-sqlite --test"
+  }
+}
