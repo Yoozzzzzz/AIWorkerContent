@@ -1,25 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 5de927379e667551a6d452dbff44a749_0e8266fbeac611f1b13a525400de85a5
-    ReservedCode1: XUTKOjeL1o8hYuJsdopvugQ8zP6KaNq+jLR0lEmltIwAE+NiuXR9S43bAZ6dMep/HoLUmMxeeQvFu5GU+ImWrg3fKMC8HB2dTtqVLiy3WAC1JsXXDhrupUEitDtodDfTGMkogMGtKO5aHcUgGNGQDAQoyegVdgmNsP85yQpI2DsIZMGTCEZJ8/nA6Zs=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 5de927379e667551a6d452dbff44a749_0e8266fbeac611f1b13a525400de85a5
-    ReservedCode2: XUTKOjeL1o8hYuJsdopvugQ8zP6KaNq+jLR0lEmltIwAE+NiuXR9S43bAZ6dMep/HoLUmMxeeQvFu5GU+ImWrg3fKMC8HB2dTtqVLiy3WAC1JsXXDhrupUEitDtodDfTGMkogMGtKO5aHcUgGNGQDAQoyegVdgmNsP85yQpI2DsIZMGTCEZJ8/nA6Zs=
----
-
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 5de927379e667551a6d452dbff44a749_2050dc8aea4211f1b0c5525400cd780f
-    ReservedCode1: 8qLT4cQnive9EF26zuhJUN+mULMCPtDFcnJ0tlN5RS2VsHDNCHa5CNUmlIj/Cs1J2psGG4phPW9cTjzgzN7RV+peFNdoZJKaFdDQpdJZ7/tRhmF3bem4yVib/IYGTfqw372/qYqEnNczuZ0S24zHhHI0rGmbTpn360kqMcXwm4bF61YF+ISPm6cf5N4=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 5de927379e667551a6d452dbff44a749_2050dc8aea4211f1b0c5525400cd780f
-    ReservedCode2: 8qLT4cQnive9EF26zuhJUN+mULMCPtDFcnJ0tlN5RS2VsHDNCHa5CNUmlIj/Cs1J2psGG4phPW9cTjzgzN7RV+peFNdoZJKaFdDQpdJZ7/tRhmF3bem4yVib/IYGTfqw372/qYqEnNczuZ0S24zHhHI0rGmbTpn360kqMcXwm4bF61YF+ISPm6cf5N4=
----
-
 # 工作留痕 · AIWorkerContent
 
 一个在本机运行的 AI 对话浏览器，帮助自己回看：今天做了什么、给 AI 发过什么指令、讨论过哪些问题、有哪些修复和待办需要继续核实。

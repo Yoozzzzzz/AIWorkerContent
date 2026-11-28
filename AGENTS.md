@@ -1,25 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 5de927379e667551a6d452dbff44a749_0f4c043ceac611f1b13a525400de85a5
-    ReservedCode1: KztEzOse8y5Vu3LjvS9fmIM0xt885cek3dSuO9v2Fyto5kssQcadz6rJagFPRb7kzVlHBrmR4ELCKeszOoOV0JSAYDKEXy/bno7JfdwxurIhjupnnxCmmOOKAWHwTIuIy45xCjBkyFaahJYnfjPNyF8T9zJHQJntdhAtMIyiWJ/3VEVczurMp2niK0k=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 5de927379e667551a6d452dbff44a749_0f4c043ceac611f1b13a525400de85a5
-    ReservedCode2: KztEzOse8y5Vu3LjvS9fmIM0xt885cek3dSuO9v2Fyto5kssQcadz6rJagFPRb7kzVlHBrmR4ELCKeszOoOV0JSAYDKEXy/bno7JfdwxurIhjupnnxCmmOOKAWHwTIuIy45xCjBkyFaahJYnfjPNyF8T9zJHQJntdhAtMIyiWJ/3VEVczurMp2niK0k=
----
-
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 5de927379e667551a6d452dbff44a749_2120e4baea4211f1b13a525400de85a5
-    ReservedCode1: mhLNg5IGSwsFtCVZlkthLyJsSMqXj6eiMWS+L8Bv+pGfkcjaOP2P05DLqyWKeMlT59APy3S94sAeNlUH7hIR5D80Y9IxAwMyoquAHttdRxk5NWubzQWKR3oOs2bYSTwUhQeAT/aQWFtt5n4PkBEb5bGjYjA1YNeguSgrwZu879cK7cDVmJsnnoCtR2I=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 5de927379e667551a6d452dbff44a749_2120e4baea4211f1b13a525400de85a5
-    ReservedCode2: mhLNg5IGSwsFtCVZlkthLyJsSMqXj6eiMWS+L8Bv+pGfkcjaOP2P05DLqyWKeMlT59APy3S94sAeNlUH7hIR5D80Y9IxAwMyoquAHttdRxk5NWubzQWKR3oOs2bYSTwUhQeAT/aQWFtt5n4PkBEb5bGjYjA1YNeguSgrwZu879cK7cDVmJsnnoCtR2I=
----
-
 # 项目协作约定
 
 ## 项目目标与当前阶段
